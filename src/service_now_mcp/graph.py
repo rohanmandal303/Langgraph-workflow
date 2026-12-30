@@ -1,0 +1,51 @@
+# graph.py
+from contextlib import asynccontextmanager
+from langchain_mcp_adapters.client import MultiServerMCPClient
+from langgraph.prebuilt import create_react_agent
+from langchain_openai import ChatOpenAI
+from dataclasses import dataclass, field
+from typing import Sequence
+
+from langchain_core.messages import AnyMessage
+from langgraph.graph import add_messages, StateGraph, START, END
+from typing_extensions import Annotated
+
+model = ChatOpenAI(model="gpt-4o-mini") 
+
+@dataclass
+class InputState:
+    messages: Annotated[Sequence[AnyMessage], add_messages] = field(
+        default_factory=list
+    )
+
+async def make_graph():
+    try:
+        client = MultiServerMCPClient(
+            {
+                "servicenow": {
+                    # make sure you start your weather server on port 8000
+                    "url": "http://localhost:8090/sse",
+                    "transport": "sse",
+                }
+            }
+        )
+        
+        # Get tools directly from the client
+        tools = await client.get_tools()
+        agent = create_react_agent(model, tools)
+
+        sub_graph_workflow = StateGraph(InputState)
+        sub_graph_workflow.add_node("executor", agent)
+        sub_graph_workflow.add_edge(START, "executor")
+        sub_graph_workflow.add_edge("executor", END)
+        sub_graph = sub_graph_workflow.compile()
+
+        try:
+            return sub_graph
+        finally:
+            # Clean up resources if needed
+            if hasattr(client, 'close'):
+                await client.close()
+    except Exception as e:
+        print(f"Error in make_graph: {e}")
+        return None
