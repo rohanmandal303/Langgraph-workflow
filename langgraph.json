@@ -1,0 +1,26 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "agent": "./src/react_agent/graph.py:graph",
+    "mermaid_fixer": "./src/mermaid_fixer/graph.py:graph",
+    "slack_approval": "./src/slack_approval/graph.py:graph",
+    "swot_analyzer": "./src/swot_analyzer/swot_agent.py:graph",
+    "meta_prompter": "./src/meta_prompter/graph.py:graph",
+    "cv_analyzer": "./src/cv_analyzer/graph.py:graph",
+    "credit_agents": "./src/credit_agents/graph.py:graph",
+    "credit_agents_dynamic": "./src/credit_agents_dynamic/graph.py:graph",
+    "credit_agents_deterministic": "./src/credit_agents_deterministic/graph.py:graph",
+    "bookstore": "./src/bookstore/graph.py:create_bookstore_graph",
+    "smart_goals": "./src/smart_goals/graph.py:make_graph",
+    "meta_prompter_windsurf": "./src/meta_prompter_windsurf/graph.py:graph",
+    "design_doc_generator": "./src/design_doc_generator/graph.py:build_graph",
+    "self_learning": "./src/self_learning/graph.py:graph",
+    "self_learning_summary": "./src/self_learning_summary/graph.py:graph",
+    "data_transformer_agent": "./src/data_transformer_agent/graph.py:graph",
+    "strand_agents": "./src/strand_agents/graph.py:make_graph"
+  },
+  "env": ".env",
+  "http": {
+    "app": "./api/web.py:app"
+  }
+}
